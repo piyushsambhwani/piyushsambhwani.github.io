@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyush Sambhwani - AI Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--orange:#ff6600;--dark:#0d0d0d;--card:#141414;}
+body{background:var(--dark);color:#fff;font-family:'Poppins',sans-serif;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px;}
+
+/* CURSOR GLOW */
+.cursor{width:20px;height:20px;border:2px solid var(--orange);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:0.1s;transform:translate(-50%,-50%);}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:rgba(13,13,13,0.98);border-bottom:1px solid #ff660022;z-index:100;backdrop-filter:blur(10px);}
+.logo{color:var(--orange);font-size:22px;font-weight:900;letter-spacing:3px;}
+.nav-links a{color:#888;text-decoration:none;margin-left:30px;font-size:13px;letter-spacing:1px;transition:0.3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--orange);transition:0.3s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-links a:hover::after{width:100%;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 60px 60px;gap:60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,#ff660008,transparent);border-radius:50%;right:-100px;top:50%;transform:translateY(-50%);pointer-events:none;}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;color:var(--orange);font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-bottom:20px;border:1px solid #ff660033;padding:6px 16px;border-radius:20px;}
+.hero h1{font-size:62px;font-weight:900;line-height:1.05;margin-bottom:15px;}
+.hero h1 .name{color:var(--orange);display:block;position:relative;}
+.hero h2{font-size:18px;color:#555;font-weight:300;margin-bottom:25px;letter-spacing:1px;}
+.hero p{font-size:14px;color:#555;line-height:1.9;max-width:420px;margin-bottom:40px;}
+
+.btn-group{display:flex;gap:15px;flex-wrap:wrap;}
+.btn-primary{background:var(--orange);color:#fff;padding:14px 32px;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none;transition:0.3s;position:relative;overflow:hidden;}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,0.1);transition:0.4s;}
+.btn-primary:hover::before{left:100%;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px #ff660055;}
+.btn-secondary{background:transparent;color:#fff;padding:14px 32px;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #333;transition:0.3s;}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange);}
+
+/* PHOTO BOX */
+.hero-right{position:relative;display:flex;justify-content:center;}
+.photo-frame{width:350px;height:450px;position:relative;}
+.photo-frame::before{content:'';position:absolute;inset:-2px;background:linear-gradient(135deg,var(--orange),transparent,var(--orange));border-radius:20px;z-index:-1;}
+.photo-frame::after{content:'';position:absolute;width:100%;height:100%;background:radial-gradient(circle at 50% 100%,#ff660033,transparent);bottom:-50px;filter:blur(40px);z-index:-2;}
+.photo-inner{width:100%;height:100%;background:linear-gradient(135deg,#1a1a1a,#222);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:100px;overflow:hidden;border:1px solid #ff660022;}
+.photo-inner img{width:100%;height:100%;object-fit:cover;object-position:top;}
+
+.dot-grid{position:absolute;right:-30px;bottom:-30px;width:100px;height:100px;background-image:radial-gradient(circle,#ff660044 1px,transparent 1px);background-size:12px 12px;}
+.orange-line{position:absolute;left:-20px;top:50px;width:3px;height:120px;background:var(--orange);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#0a0a0a;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;}
+.stat{padding:35px;border-right:1px solid #1a1a1a;position:relative;overflow:hidden;}
+.stat::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--orange),transparent);}
+.stat:last-child{border-right:none;}
+.stat h3{font-size:40px;font-weight:900;color:var(--orange);line-height:1;}
+.stat p{font-size:11px;color:#444;margin-top:8px;letter-spacing:2px;text-transform:uppercase;}
+
+/* SECTIONS */
+.section{padding:100px 60px;}
+.section-tag{color:var(--orange);font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-tag::before{content:'';width:30px;height:1px;background:var(--orange);}
+.section-title{font-size:42px;font-weight:900;margin-bottom:60px;line-height:1.1;}
+.section-title span{color:var(--orange);}
+
+/* PROJECTS */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:#1a1a1a;}
+.card{background:var(--card);padding:40px;transition:0.4s;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;width:0;height:100%;background:linear-gradient(90deg,#ff660005,transparent);transition:0.5s;}
+.card:hover::before{width:100%;}
+.card:hover{background:#181818;}
+.card-num{font-size:48px;font-weight:900;color:#1f1f1f;position:absolute;top:20px;right:20px;line-height:1;}
+.card-icon{font-size:32px;margin-bottom:20px;display:block;}
+.card h3{color:#fff;font-size:18px;font-weight:700;margin-bottom:10px;}
+.card p{color:#555;font-size:13px;line-height:1.8;margin-bottom:25px;}
+.card-link{color:var(--orange);font-size:12px;text-decoration:none;font-weight:600;letter-spacing:2px;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;transition:0.3s;}
+.card-link:hover{gap:15px;}
+
+/* SKILLS */
+.skills-wrap{display:flex;flex-wrap:wrap;gap:12px;}
+.skill{background:transparent;border:1px solid #1f1f1f;color:#666;padding:12px 24px;font-size:13px;letter-spacing:1px;transition:0.3s;cursor:default;position:relative;overflow:hidden;}
+.skill::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--orange);transition:0.4s;z-index:-1;}
+.skill:hover{color:#fff;border-color:var(--orange);}
+.skill:hover::before{left:0;}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#1a1a1a;}
+.contact-card{background:var(--card);padding:40px;text-decoration:none;transition:0.4s;text-align:center;display:block;}
+.contact-card:hover{background:#181818;}
+.contact-card:hover .contact-icon{transform:translateY(-5px);}
+.contact-icon{font-size:36px;display:block;margin-bottom:15px;transition:0.3s;}
+.contact-card h3{color:#fff;font-size:15px;font-weight:600;margin-bottom:8px;}
+.contact-card p{color:#444;font-size:12px;letter-spacing:1px;}
+
+/* FOOTER */
+footer{padding:40px 60px;border-top:1px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center;}
+footer p{color:#333;font-size:12px;letter-spacing:1px;}
+footer span{color:var(--orange);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+.hero-left{animation:fadeUp 0.8s ease forwards;}
+.photo-frame{animation:float 4s ease-in-out infinite;}
+
+/* MOBILE */
+@media(max-width:768px){
+nav{padding:15px 20px;}
+.logo{font-size:18px;}
+.hero{grid-template-columns:1fr;text-align:center;padding:100px 20px 60px;gap:40px;}
+.hero h1{font-size:40px;}
+.hero-tag{justify-content:center;}
+.btn-group{justify-content:center;}
+.hero p{margin:0 auto 40px;}
+.photo-frame{width:250px;height:320px;}
+.dot-grid,.orange-line{display:none;}
+.stats{grid-template-columns:repeat(2,1fr);}
+.stat{border-bottom:1px solid #1a1a1a;}
+.projects{grid-template-columns:1fr;}
+.contact-wrap{grid-template-columns:1fr;}
+.section{padding:60px 20px;}
+footer{flex-direction:column;gap:10px;text-align:center;padding:30px 20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="logo">PS.</div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">✦ AI Developer from India</div>
+    <h1>Hi, I am<span class="name">Piyush<br>Sambhwani</span></h1>
+    <h2>I build AI Chatbots 🤖</h2>
+    <p>Businesses ke liye smart AI chatbots banata hun jo 24/7 customers ke sawaalon ka jawab dete hain. Phone se sirf coding karke live products deliver karta hun!</p>
+    <div class="btn-group">
+      <a href="https://fiverr.com/piyushsam" class="btn-primary">💼 Hire Me!</a>
+      <a href="#projects" class="btn-secondary">See My Work →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-frame">
+      <div class="photo-inner" id="photoBox">👨‍💻</div>
+    </div>
+    <div class="dot-grid"></div>
+    <div class="orange-line"></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><h3>5+</h3><p>Projects Built</p></div>
+  <div class="stat"><h3>3</h3><p>Bots Deployed</p></div>
+  <div class="stat"><h3>24/7</h3><p>Bot Uptime</p></div>
+  <div class="stat"><h3>$35</h3><p>Starting Price</p></div>
+</div>
+
+<section class="section" id="projects">
+  <p class="section-tag">Portfolio</p>
+  <h2 class="section-title">My <span>Projects</span></h2>
+  <div class="projects">
+    <div class="card">
+      <span class="card-num">01</span>
+      <span class="card-icon">🤖</span>
+      <h3>Maya AI Chatbot</h3>
+      <p>General purpose AI assistant. Koi bhi sawaal poochho instant jawab milega!</p>
+      <a href="https://maya-chatbot-16ra.onrender.com" class="card-link">Live Demo →</a>
+    </div>
+    <div class="card">
+      <span class="card-num">02</span>
+      <span class="card-icon">🍽️</span>
+      <h3>Riya Restaurant Bot</h3>
+      <p>Restaurant ke liye AI. Menu, timings, reservations handle karta hai!</p>
+      <a href="#" class="card-link">Live Demo →</a>
+    </div>
+    <div class="card">
+      <span class="card-num">03</span>
+      <span class="card-icon">🏥</span>
+      <h3>Dr. AI Clinic Bot</h3>
+      <p>Clinic ke liye AI. Appointments, doctors, fees sab batata hai!</p>
+      <a href="#" class="card-link">Live Demo →</a>
+    </div>
+    <div class="card">
+      <span class="card-num">04</span>
+      <span class="card-icon">💇</span>
+      <h3>Salon AI Bot</h3>
+      <p>Beauty salon ke liye AI. Services, booking, timings handle karta hai!</p>
+      <a href="#" class="card-link">Live Demo →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <p class="section-tag">What I Know</p>
+  <h2 class="section-title">My <span>Skills</span></h2>
+  <div class="skills-wrap">
+    <span class="skill">Python</span>
+    <span class="skill">Flask</span>
+    <span class="skill">Gemini AI API</span>
+    <span class="skill">HTML CSS JS</span>
+    <span class="skill">Mobile Responsive</span>
+    <span class="skill">GitHub</span>
+    <span class="skill">Render Deploy</span>
+    <span class="skill">AI Chatbots</span>
+    <span class="skill">REST APIs</span>
+    <span class="skill">8 Key Rotation</span>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <p class="section-tag">Let's Work Together</p>
+  <h2 class="section-title">Hire <span>Me</span></h2>
+  <div class="contact-wrap">
+    <a href="https://fiverr.com/piyushsam" class="contact-card">
+      <span class="contact-icon">💼</span>
+      <h3>Fiverr</h3>
+      <p>ORDER NOW — FROM $35</p>
+    </a>
+    <a href="https://github.com/piyushsambhwani" class="contact-card">
+      <span class="contact-icon">🐙</span>
+      <h3>GitHub</h3>
+      <p>SEE MY CODE</p>
+    </a>
+    <a href="mailto:piyushsambhwani97@gmail.com" class="contact-card">
+      <span class="contact-icon">📧</span>
+      <h3>Email</h3>
+      <p>SEND MESSAGE</p>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 <span>Piyush Sambhwani</span></p>
+  <p>Made with ❤️ in India 🇮🇳</p>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.card,.stat,.skill,.contact-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
