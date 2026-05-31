@@ -103,6 +103,18 @@ footer{padding:40px 60px;border-top:1px solid #1a1a1a;display:flex;justify-conte
 footer p{color:#333;font-size:12px;letter-spacing:1px;}
 footer span{color:var(--orange);}
 
+
+/* AVATAR 3D */
+.avatar-3d{width:180px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:float 3s ease-in-out infinite;}
+.av-head{width:90px;height:90px;background:linear-gradient(135deg,#ff6600,#ff9933);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(255,102,0,0.5);margin-bottom:8px;}
+.av-eyes{display:flex;gap:14px;margin-bottom:8px;}
+.av-eye{width:16px;height:16px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:blink-eye 3s ease-in-out infinite;}
+.av-pupil{width:7px;height:7px;background:#222;border-radius:50%;}
+@keyframes blink-eye{0%,88%,100%{transform:scaleY(1);}93%{transform:scaleY(0.1);}}
+.av-smile{width:28px;height:14px;border-bottom:3px solid #fff;border-radius:0 0 14px 14px;}
+.av-body{width:100px;height:70px;background:linear-gradient(135deg,#1a1a2e,#ff6600);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:20px;font-weight:bold;color:#fff;box-shadow:0 8px 25px rgba(255,102,0,0.4);animation:glow 2s ease-in-out infinite;}
+@keyframes glow{0%,100%{box-shadow:0 8px 25px rgba(255,102,0,0.4);}50%{box-shadow:0 8px 40px rgba(255,102,0,0.8);}}
+@keyframes wobble{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
 @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
