@@ -278,3 +278,134 @@ document.querySelectorAll('.card,.stat,.skill,.contact-card').forEach(el => {
 
 </body>
 </html>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">✦ AI Developer from India</div>
+    <h1>Hi, I am<span class="name">Piyush<br>Sambhwani</span></h1>
+    <h2>I build AI Chatbots 🤖</h2>
+    <p>Businesses ke liye smart AI chatbots banata hun jo 24/7 customers ke sawaalon ka jawab dete hain. Phone se sirf coding karke live products deliver karta hun!</p>
+    <div class="btn-group">
+      <a href="https://fiverr.com/piyushsam" class="btn-primary">💼 Hire Me!</a>
+      <a href="#projects" class="btn-secondary">See My Work →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-frame">
+      <div class="photo-inner" id="photoBox"><div class="avatar-3d"><div class="av-head"><div class="av-eyes"><div class="av-eye"><div class="av-pupil"></div></div><div class="av-eye"><div class="av-pupil"></div></div></div><div class="av-smile"></div></div><div class="av-body">{ AI }</div></div>
+    </div>
+    <div class="dot-grid"></div>
+    <div class="orange-line"></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><h3>5+</h3><p>Projects Built</p></div>
+  <div class="stat"><h3>3</h3><p>Bots Deployed</p></div>
+  <div class="stat"><h3>24/7</h3><p>Bot Uptime</p></div>
+  <div class="stat"><h3>$35</h3><p>Starting Price</p></div>
+</div>
+
+<section class="section" id="projects">
+  <p class="section-tag">Portfolio</p>
+  <h2 class="section-title">My <span>Projects</span></h2>
+  <div class="projects">
+    <div class="card">
+      <span class="card-num">01</span>
+      <span class="card-icon">🤖</span>
+      <h3>Maya AI Chatbot</h3>
+      <p>General purpose AI assistant. Koi bhi sawaal poochho instant jawab milega!</p>
+      <a href="https://maya-chatbot-16ra.onrender.com" class="card-link">Live Demo →</a>
+    </div>
+    <div class="card">
+      <span class="card-num">02</span>
+      <span class="card-icon">🍽️</span>
+      <h3>Riya Restaurant Bot</h3>
+      <p>Restaurant ke liye AI. Menu, timings, reservations handle karta hai!</p>
+      <a href="https://riya-chatbot.onrender.com" class="card-link">Live Demo →</a>
+    </div>
+    <div class="card">
+      <span class="card-num">03</span>
+      <span class="card-icon">🏥</span>
+      <h3>Dr. AI Clinic Bot</h3>
+      <p>Clinic ke liye AI. Appointments, doctors, fees sab batata hai!</p>
+      <a href="https://riya-chatbot.onrender.com" class="card-link">Live Demo →</a>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <p class="section-tag">What I Know</p>
+  <h2 class="section-title">My <span>Skills</span></h2>
+  <div class="skills-wrap">
+    <span class="skill">Python</span>
+    <span class="skill">Flask</span>
+    <span class="skill">Gemini AI API</span>
+    <span class="skill">HTML CSS JS</span>
+    <span class="skill">Mobile Responsive</span>
+    <span class="skill">GitHub</span>
+    <span class="skill">Render Deploy</span>
+    <span class="skill">AI Chatbots</span>
+    <span class="skill">REST APIs</span>
+    <span class="skill">8 Key Rotation</span>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <p class="section-tag">Let's Work Together</p>
+  <h2 class="section-title">Hire <span>Me</span></h2>
+  <div class="contact-wrap">
+    <a href="https://fiverr.com/piyushsam" class="contact-card">
+      <span class="contact-icon">💼</span>
+      <h3>Fiverr</h3>
+      <p>ORDER NOW — FROM $35</p>
+    </a>
+    <a href="https://github.com/piyushsambhwani" class="contact-card">
+      <span class="contact-icon">🐙</span>
+      <h3>GitHub</h3>
+      <p>SEE MY CODE</p>
+    </a>
+    <a href="mailto:piyushsambhwani97@gmail.com" class="contact-card">
+      <span class="contact-icon">📧</span>
+      <h3>Email</h3>
+      <p>SEND MESSAGE</p>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 <span>Piyush Sambhwani</span></p>
+  <p>Made with ❤️ in India 🇮🇳</p>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.card,.stat,.skill,.contact-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
